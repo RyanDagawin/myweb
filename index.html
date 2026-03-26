@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DepEd Parañaque City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f7f4;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #1b5e20;
+            color: white;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 20px;
+            background-color: #145a18;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #2e7d32;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: 100%;
+        }
+
+        .header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-left: 5px solid #2e7d32;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .center-text {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        select {
+            padding: 10px;
+            margin: 15px 0;
+            width: 300px;
+            border-radius: 5px;
+        }
+
+        .unit-box {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>DepEd Parañaque</h2>
+    <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('news')">News</a></li>
+        <li><a onclick="showPage('programs')">Programs</a></li>
+        <li><a href="https://drive.google.com/your-folder-link-here" target="_blank">Issuances</a></li>
+        <li><a onclick="showPage('schools')">Schools</a></li>
+        <li><a onclick="showPage('procurement')">Procurement</a></li>
+        <li><a onclick="showPage('iso')">ISO</a></li>
+        <li><a onclick="showPage('contact')">Contact Us</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>Department of Education Division of Parañaque City</h1>
+    </div>
+
+    <div class="content">
+
+        <!-- HOME -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h2>Welcome</h2>
+                <p>This is the official website template for DepEd Parañaque City.</p>
+            </div>
+        </div>
+
+        <!-- CONTACT US -->
+        <div id="contact" class="page">
+            <div class="card center-text">
+                <h2>Contact Us</h2>
+
+                <p><strong>Select Office / Unit:</strong></p>
+
+                <select onchange="showUnit(this.value)">
+                    <option value="">-- Select Unit --</option>
+                    <option value="sdo">Schools Division Office</option>
+                    <option value="asdo">Assistant Schools Division Office</option>
+                    <option value="sgod">School Governance and Operation Division</option>
+                    <option value="cid">Curriculum and Implementation Division</option>
+                    <option value="legal">Legal Unit</option>
+                    <option value="ict">Information and Communication Technology Unit</option>
+                    <option value="procurement">Procurement Unit</option>
+                    <option value="admin">Administrative Unit</option>
+                    <option value="personnel">Personnel Section</option>
+                    <option value="records">Records Section</option>
+                    <option value="supply">Supply Section</option>
+                    <option value="cash">Cash Section</option>
+                    <option value="accounting">Accounting Unit</option>
+                    <option value="budget">Budget Unit</option>
+                </select>
+
+                <div id="unitDisplay" class="unit-box">
+                    <p>Please select a unit to view details.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+function showUnit(unit) {
+    const box = document.getElementById("unitDisplay");
+
+    box.innerHTML = `<strong>${getUnitName(unit)}</strong><br><br>
+    Contact Number: (Insert number here)`;
+}
+
+function getUnitName(unit) {
+    const names = {
+        sdo: "Schools Division Office",
+        asdo: "Assistant Schools Division Office",
+        sgod: "School Governance and Operation Division",
+        cid: "Curriculum and Implementation Division",
+        legal: "Legal Unit",
+        ict: "Information and Communication Technology Unit",
+        procurement: "Procurement Unit",
+        admin: "Administrative Unit",
+        personnel: "Personnel Section",
+        records: "Records Section",
+        supply: "Supply Section",
+        cash: "Cash Section",
+        accounting: "Accounting Unit",
+        budget: "Budget Unit"
+    };
+    return names[unit] || "Please select a unit.";
+}
+</script>
+
+</body>
+</html>
